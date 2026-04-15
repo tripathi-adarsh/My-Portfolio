@@ -52,6 +52,11 @@ export default function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    const el = document.getElementById(id)
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }}
                   className={`relative text-sm font-medium transition-colors duration-200 ${
                     isActive ? 'text-indigo-400' : 'text-gray-400 hover:text-white'
                   }`}
@@ -109,7 +114,16 @@ export default function Navbar() {
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      onClick={() => setMenuOpen(false)}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        setMenuOpen(false)
+                        const el = document.getElementById(id)
+                        if (el) {
+                          setTimeout(() => {
+                            el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                          }, 150)
+                        }
+                      }}
                       className={`text-sm font-medium transition-colors ${
                         isActive ? 'text-indigo-400' : 'text-gray-400'
                       }`}
